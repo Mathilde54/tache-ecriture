@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Jeu de frappe — Arcade</title>
+
+  <!-- Reset scores :
+    localStorage.removeItem("scoresJeu1");
+    localStorage.removeItem("dernierPseudo");
+  -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="zone-jeu">
+    <!-- ÉCRAN D'ACCUEIL -->
+    <div id="accueil">
+      <div id="accueil-titre">Jeu de frappe</div>
+      <div id="accueil-boutons">
+        <button id="accueil-demarrer" class="btn">Démarrer</button>
+        <button id="accueil-scores" class="btn ghost">Tableau des scores</button>
+      </div>
+    </div>
+
+    <!-- Infos en jeu -->
+    <div id="infos" aria-hidden="false">
+      <div id="score">Caractères corrects : 0 / Caractères totaux : 0 / CPM : 0.00</div>
+      <div id="touches">Touches totales : 0 (Erreurs : 0)</div>
+      <div id="temps">Temps restant : 30 s</div>
+    </div>
+
+    <div id="message-centre" role="status" aria-live="polite"></div>
+
+    <!-- Zone mot -->
+    <div id="mot-wrapper" aria-hidden="true">
+      <div id="mot-label">Recopie :</div>
+      <div id="mot-affiche" aria-label="Mot à recopier"></div>
+      <div id="mot-aide">Tape le caractere encadre. Toute touche incorrecte compte comme erreur.</div>
+    </div>
+
+    <!-- Input invisible : capture clavier + ouvre clavier mobile -->
+    <input
+      id="typing-input"
+      type="text"
+      inputmode="text"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+      aria-label="Zone de saisie"
+    />
+
+    <!-- ÉCRAN DE FIN -->
+    <div id="fin-container" aria-hidden="true">
+      <div id="fin-gauche">
+        <div id="fin-gauche-inner">
+          <div id="fin-titre">Résultat de la partie</div>
+          <div id="fin-resultat"></div>
+          <div id="fin-message-info"></div>
+        </div>
+      </div>
+
+      <div id="fin-droite">
+        <div id="scores-container">
+          <table id="scores-table" aria-label="Classement">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pseudo</th>
+                <th>CPM</th>
+                <th>Caractères corrects</th>
+                <th>Erreurs</th>
+              </tr>
+            </thead>
+            <tbody id="scores-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="fin-boutons">
+        <button id="enregistrer-score" class="btn">Enregistrer le score</button>
+        <button id="recommencer-fin" class="btn">Recommencer</button>
+        <button id="menu-fin" class="btn ghost">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
